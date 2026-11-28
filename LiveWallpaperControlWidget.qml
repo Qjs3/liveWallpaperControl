@@ -75,17 +75,17 @@ PluginComponent {
     readonly property string positionLabel: {
         if (items.length === 0 || currentIndex < 0)
             return "";
-        return I18n.trFor("liveWallpaper", "%1 of %2").arg(currentIndex + 1).arg(items.length);
+        return I18n.trFor("liveWallpaperControl", "%1 of %2").arg(currentIndex + 1).arg(items.length);
     }
 
     readonly property string statusText: {
         if (!guiAvailable)
-            return I18n.trFor("liveWallpaper", "linux-wallpaperengine-gui is not running");
+            return I18n.trFor("liveWallpaperControl", "linux-wallpaperengine-gui is not running");
         if (busy)
-            return I18n.trFor("liveWallpaper", "Switching...");
+            return I18n.trFor("liveWallpaperControl", "Switching...");
         if (!isEnabled)
-            return I18n.trFor("liveWallpaper", "Off");
-        return currentTitle || I18n.trFor("liveWallpaper", "On");
+            return I18n.trFor("liveWallpaperControl", "Off");
+        return currentTitle || I18n.trFor("liveWallpaperControl", "On");
     }
 
     // ---------------------------------------------------------------------
@@ -93,15 +93,15 @@ PluginComponent {
     // ---------------------------------------------------------------------
 
     ccWidgetIcon: "wallpaper"
-    ccWidgetPrimaryText: I18n.trFor("liveWallpaper", "Live Wallpaper")
+    ccWidgetPrimaryText: I18n.trFor("liveWallpaperControl", "Live Wallpaper")
     ccWidgetSecondaryText: {
         if (busy)
-            return I18n.trFor("liveWallpaper", "Switching...");
+            return I18n.trFor("liveWallpaperControl", "Switching...");
         if (!sharedGui.value)
-            return I18n.trFor("liveWallpaper", "GUI not running");
+            return I18n.trFor("liveWallpaperControl", "GUI not running");
         if (!isEnabled)
-            return I18n.trFor("liveWallpaper", "Off");
-        return sharedTitle.value || I18n.trFor("liveWallpaper", "On");
+            return I18n.trFor("liveWallpaperControl", "Off");
+        return sharedTitle.value || I18n.trFor("liveWallpaperControl", "On");
     }
     ccWidgetIsActive: isEnabled
     ccWidgetIsToggle: true
@@ -138,14 +138,14 @@ PluginComponent {
         id: connectTimer
         interval: 1500
         repeat: false
-        onTriggered: root._fail(I18n.trFor("liveWallpaper", "linux-wallpaperengine-gui is not running"))
+        onTriggered: root._fail(I18n.trFor("liveWallpaperControl", "linux-wallpaperengine-gui is not running"))
     }
 
     Timer {
         id: requestTimer
         interval: 6000
         repeat: false
-        onTriggered: root._fail(I18n.trFor("liveWallpaper", "linux-wallpaperengine-gui did not respond"))
+        onTriggered: root._fail(I18n.trFor("liveWallpaperControl", "linux-wallpaperengine-gui did not respond"))
     }
 
     Timer {
@@ -199,7 +199,7 @@ PluginComponent {
             } else if (root._wasLinked) {
                 root._wasLinked = false;
                 if (Object.keys(root._pending).length > 0)
-                    root._fail(I18n.trFor("liveWallpaper", "linux-wallpaperengine-gui is not running"));
+                    root._fail(I18n.trFor("liveWallpaperControl", "linux-wallpaperengine-gui is not running"));
             }
         }
 
@@ -363,7 +363,7 @@ PluginComponent {
                 return;
             }
             guiAvailable = false;
-            lastError = I18n.trFor("liveWallpaper", "linux-wallpaperengine-gui is not running");
+            lastError = I18n.trFor("liveWallpaperControl", "linux-wallpaperengine-gui is not running");
             return;
         }
 
@@ -377,7 +377,7 @@ PluginComponent {
             items = _buildItems(result.library);
             _saveLibraryCache();
             if (pluginService && pluginId)
-                pluginService.setGlobalVar(pluginId, "liveWallpaperSessionRefreshed", true);
+                pluginService.setGlobalVar(pluginId, "sessionRefreshed", true);
         }
 
         const fromConfig = _configWallpaperId(result.config, result.screens);
@@ -421,8 +421,8 @@ PluginComponent {
             return;
 
         items = clean;
-        const lastId = pluginData.liveWallpaperLastId || "";
-        const lastTitle = pluginData.liveWallpaperLastTitle || "";
+        const lastId = pluginData.lastId || "";
+        const lastTitle = pluginData.lastTitle || "";
         if (lastId) {
             currentId = lastId;
             currentIndex = -1;
@@ -447,10 +447,10 @@ PluginComponent {
     function _rememberSelection() {
         if (!pluginService || !pluginId)
             return;
-        if (pluginData.liveWallpaperLastId !== currentId)
-            pluginService.savePluginData(pluginId, "liveWallpaperLastId", currentId);
-        if (pluginData.liveWallpaperLastTitle !== currentTitle)
-            pluginService.savePluginData(pluginId, "liveWallpaperLastTitle", currentTitle);
+        if (pluginData.lastId !== currentId)
+            pluginService.savePluginData(pluginId, "lastId", currentId);
+        if (pluginData.lastTitle !== currentTitle)
+            pluginService.savePluginData(pluginId, "lastTitle", currentTitle);
     }
 
     function refreshLibrary(silent) {
@@ -464,17 +464,17 @@ PluginComponent {
             refreshingLibrary = false;
             if (error) {
                 if (quiet) {
-                    console.warn("liveWallpaper: background library refresh failed:", error);
+                    console.warn("liveWallpaperControl: background library refresh failed:", error);
                     return;
                 }
-                actionFailed(error, I18n.trFor("liveWallpaper", "Failed to refresh wallpapers"));
+                actionFailed(error, I18n.trFor("liveWallpaperControl", "Failed to refresh wallpapers"));
                 return;
             }
 
             const newItems = _buildItems(value.wallpapers || {});
             if (newItems.length === 0) {
                 if (!quiet)
-                    ToastService.showInfo(I18n.trFor("liveWallpaper", "Live Wallpaper"), I18n.trFor("liveWallpaper", "No wallpapers found"));
+                    ToastService.showInfo(I18n.trFor("liveWallpaperControl", "Live Wallpaper Control"), I18n.trFor("liveWallpaperControl", "No wallpapers found"));
                 Qt.callLater(root.refresh);
                 return;
             }
@@ -492,7 +492,7 @@ PluginComponent {
             _rememberSelection();
             _publishShared();
             if (!quiet)
-                ToastService.showInfo(I18n.trFor("liveWallpaper", "Live Wallpaper"), I18n.trFor("liveWallpaper", "Wallpaper list refreshed"));
+                ToastService.showInfo(I18n.trFor("liveWallpaperControl", "Live Wallpaper Control"), I18n.trFor("liveWallpaperControl", "Wallpaper list refreshed"));
             Qt.callLater(root.refresh);
         });
     }
@@ -500,9 +500,9 @@ PluginComponent {
     function _scheduleStartupRefresh() {
         if (!pluginService || !pluginId)
             return;
-        if (pluginService.getGlobalVar(pluginId, "liveWallpaperSessionRefreshed", false))
+        if (pluginService.getGlobalVar(pluginId, "sessionRefreshed", false))
             return;
-        pluginService.setGlobalVar(pluginId, "liveWallpaperSessionRefreshed", true);
+        pluginService.setGlobalVar(pluginId, "sessionRefreshed", true);
         startupRefreshTimer.restart();
     }
 
@@ -567,7 +567,7 @@ PluginComponent {
 
     function countEngines(callback) {
         const guard = _alive;
-        Proc.runCommand("liveWallpaper.countEngines", ["sh", "-c", engineCountScript], function (output, exitCode) {
+        Proc.runCommand(null, ["sh", "-c", engineCountScript], function (output, exitCode) {
             if (!guard.value)
                 return;
             callback(exitCode === 0 ? (parseInt(output.trim(), 10) || 0) : 0);
@@ -596,7 +596,7 @@ PluginComponent {
         if (isEnabled) {
             _rpc("kill-all-wallpapers", {}, function (error) {
                 if (error) {
-                    actionFailed(error, I18n.trFor("liveWallpaper", "Failed to toggle wallpaper"));
+                    actionFailed(error, I18n.trFor("liveWallpaperControl", "Failed to toggle wallpaper"));
                     return;
                 }
                 settleTimer.restart();
@@ -612,7 +612,7 @@ PluginComponent {
         if (configHasWallpaper) {
             _rpc("apply-wallpapers", {}, function (error) {
                 if (error) {
-                    actionFailed(error, I18n.trFor("liveWallpaper", "Failed to toggle wallpaper"));
+                    actionFailed(error, I18n.trFor("liveWallpaperControl", "Failed to toggle wallpaper"));
                     return;
                 }
                 settleTimer.restart();
@@ -621,8 +621,8 @@ PluginComponent {
         }
 
         busy = false;
-        lastError = I18n.trFor("liveWallpaper", "No wallpapers found");
-        ToastService.showError(I18n.trFor("liveWallpaper", "Live Wallpaper"), lastError);
+        lastError = I18n.trFor("liveWallpaperControl", "No wallpapers found");
+        ToastService.showError(I18n.trFor("liveWallpaperControl", "Live Wallpaper Control"), lastError);
     }
 
     function step(delta) {
@@ -672,7 +672,7 @@ PluginComponent {
 
     function writeSelection(id, applyNow) {
         if (!guiConfig) {
-            actionFailed(I18n.trFor("liveWallpaper", "linux-wallpaperengine-gui is not running"), I18n.trFor("liveWallpaper", "Failed to switch wallpaper"));
+            actionFailed(I18n.trFor("liveWallpaperControl", "linux-wallpaperengine-gui is not running"), I18n.trFor("liveWallpaperControl", "Failed to switch wallpaper"));
             return;
         }
 
@@ -685,7 +685,7 @@ PluginComponent {
             : updated.screens.map(function (screen) { return screen.name; });
 
         if (targets.length === 0) {
-            actionFailed(I18n.trFor("liveWallpaper", "No connected screens"), I18n.trFor("liveWallpaper", "Failed to switch wallpaper"));
+            actionFailed(I18n.trFor("liveWallpaperControl", "No connected screens"), I18n.trFor("liveWallpaperControl", "Failed to switch wallpaper"));
             return;
         }
 
@@ -714,7 +714,7 @@ PluginComponent {
 
         _rpc("write-config", updated, function (error) {
             if (error) {
-                actionFailed(error, I18n.trFor("liveWallpaper", "Failed to switch wallpaper"));
+                actionFailed(error, I18n.trFor("liveWallpaperControl", "Failed to switch wallpaper"));
                 return;
             }
 
@@ -738,7 +738,7 @@ PluginComponent {
 
             _rpc("apply-wallpapers", {}, function (applyError) {
                 if (applyError) {
-                    actionFailed(applyError, I18n.trFor("liveWallpaper", "Failed to switch wallpaper"));
+                    actionFailed(applyError, I18n.trFor("liveWallpaperControl", "Failed to switch wallpaper"));
                     return;
                 }
                 settleTimer.restart();
@@ -753,8 +753,8 @@ PluginComponent {
     }
 
     function showMissing() {
-        const title = I18n.trFor("liveWallpaper", "GUI not running");
-        const body = I18n.trFor("liveWallpaper", "Start linux-wallpaperengine-gui first");
+        const title = I18n.trFor("liveWallpaperControl", "GUI not running");
+        const body = I18n.trFor("liveWallpaperControl", "Start linux-wallpaperengine-gui first");
         lastError = body;
         ToastService.showError(title, body);
     }
@@ -808,7 +808,7 @@ PluginComponent {
 
                         StyledText {
                             Layout.fillWidth: true
-                            text: I18n.trFor("liveWallpaper", "Live Wallpaper")
+                            text: I18n.trFor("liveWallpaperControl", "Live Wallpaper")
                             font.pixelSize: Theme.fontSizeLarge
                             font.weight: Font.Bold
                             color: Theme.surfaceText
@@ -826,8 +826,8 @@ PluginComponent {
 
                     DIconButton {
                         iconName: root.refreshingLibrary ? "sync" : "refresh"
-                        Accessible.name: I18n.trFor("liveWallpaper", "Refresh wallpapers")
-                        tooltipText: I18n.trFor("liveWallpaper", "Refresh wallpapers")
+                        Accessible.name: I18n.trFor("liveWallpaperControl", "Refresh wallpapers")
+                        tooltipText: I18n.trFor("liveWallpaperControl", "Refresh wallpapers")
                         enabled: !root.busy && !root.refreshingLibrary
                         Layout.alignment: Qt.AlignVCenter
                         onClicked: root.refreshLibrary()
@@ -859,7 +859,7 @@ PluginComponent {
 
                             StyledText {
                                 Layout.fillWidth: true
-                                text: I18n.trFor("liveWallpaper", "Live wallpaper")
+                                text: I18n.trFor("liveWallpaperControl", "Live wallpaper")
                                 font.pixelSize: Theme.fontSizeMedium
                                 font.weight: Font.Medium
                                 color: Theme.surfaceText
@@ -868,7 +868,7 @@ PluginComponent {
 
                             StyledText {
                                 Layout.fillWidth: true
-                                text: I18n.trFor("liveWallpaper", "Applies the selected wallpaper to every connected screen")
+                                text: I18n.trFor("liveWallpaperControl", "Applies the selected wallpaper to every connected screen")
                                 font.pixelSize: Theme.fontSizeSmall
                                 color: Theme.surfaceVariantText
                                 wrapMode: Text.WordWrap
@@ -893,7 +893,7 @@ PluginComponent {
                     DIconButton {
                         iconName: "chevron_left"
                         variant: "tonal"
-                        Accessible.name: I18n.trFor("liveWallpaper", "Previous")
+                        Accessible.name: I18n.trFor("liveWallpaperControl", "Previous")
                         enabled: root.guiAvailable && !root.busy && root.items.length > 1
                         Layout.alignment: Qt.AlignVCenter
                         onClicked: root.step(-1)
@@ -905,7 +905,7 @@ PluginComponent {
 
                         StyledText {
                             Layout.fillWidth: true
-                            text: root.currentTitle || I18n.trFor("liveWallpaper", "No wallpapers found")
+                            text: root.currentTitle || I18n.trFor("liveWallpaperControl", "No wallpapers found")
                             font.pixelSize: Theme.fontSizeMedium
                             font.weight: Font.Medium
                             color: Theme.surfaceText
@@ -926,7 +926,7 @@ PluginComponent {
                     DIconButton {
                         iconName: "chevron_right"
                         variant: "tonal"
-                        Accessible.name: I18n.trFor("liveWallpaper", "Next")
+                        Accessible.name: I18n.trFor("liveWallpaperControl", "Next")
                         enabled: root.guiAvailable && !root.busy && root.items.length > 1
                         Layout.alignment: Qt.AlignVCenter
                         onClicked: root.step(1)
@@ -946,7 +946,7 @@ PluginComponent {
 
                 DTextField {
                     Layout.fillWidth: true
-                    placeholderText: I18n.trFor("liveWallpaper", "Search wallpapers")
+                    placeholderText: I18n.trFor("liveWallpaperControl", "Search wallpapers")
                     leftIconName: "search"
                     text: root.searchText
                     enabled: root.guiAvailable && !root.busy && root.items.length > 0
@@ -1060,8 +1060,8 @@ PluginComponent {
                         anchors.centerIn: parent
                         width: parent.width - Theme.spacingL * 2
                         text: root.items.length === 0
-                            ? I18n.trFor("liveWallpaper", "No wallpapers found")
-                            : I18n.trFor("liveWallpaper", "No matching wallpapers")
+                            ? I18n.trFor("liveWallpaperControl", "No wallpapers found")
+                            : I18n.trFor("liveWallpaperControl", "No matching wallpapers")
                         font.pixelSize: Theme.fontSizeMedium
                         color: Theme.surfaceVariantText
                         horizontalAlignment: Text.AlignHCenter

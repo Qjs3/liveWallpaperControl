@@ -1,4 +1,6 @@
-# Live Wallpaper
+# Live Wallpaper Control
+
+动态壁纸控制。
 
 ![screenshot](screenshot.png)
 
@@ -26,12 +28,12 @@ DMS 控制中心磁贴，用来控制正在运行的 **linux-wallpaperengine-gui
 插件目录：
 
 ```text
-~/.config/dms/plugins/liveWallpaper/
+~/.config/dms/plugins/liveWallpaperControl/
 ```
 
 1. `dms ipc call plugin-scan scan`
-2. 设置 → 插件 → 启用 **Live Wallpaper**
-3. 打开控制中心编辑模式，添加 **Live Wallpaper** 磁贴
+2. 设置 → 插件 → 启用 **Live Wallpaper Control**
+3. 打开控制中心编辑模式，添加 **Live Wallpaper Control** 磁贴
 4. 点击磁贴开关；点展开箭头进入详情页
 
 ## 工作方式
@@ -91,7 +93,7 @@ $TMPDIR/linux-wallpaperengine-gui.sock
 - 详情页右上角的刷新按钮会手动重新扫描壁纸库；在 Steam 新增或删除壁纸后点它。
 - 手动刷新成功后会提示“壁纸列表已刷新”。
 
-缓存键名：`liveWallpaper.wallpaperCache`（在 `~/.config/dms/plugin_settings.json` 中）。
+缓存键名：`liveWallpaperControl.wallpaperCache`（在 `~/.config/dms/plugin_settings.json` 中）。
 
 ## 状态判断
 
@@ -106,7 +108,7 @@ translations/zh_CN.json
 translations/en.json
 ```
 
-所有文案都通过 `I18n.trFor("liveWallpaper", ...)` 读取，跟随 DMS 语言设置切换。
+所有文案都通过 `I18n.trFor("liveWallpaperControl", ...)` 读取，跟随 DMS 语言设置切换。
 
 ## 常见问题
 
@@ -129,3 +131,7 @@ GUI 里如果有正在运行的播放列表，定时器会再次应用壁纸；�
 ```bash
 ls -l /tmp/linux-wallpaperengine-gui.sock
 ```
+
+## 关于代码
+
+本插件的部分代码由生成式 AI 辅助编写，并经过本地实际测试与调整。使用或修改前建议自行审查代码。
