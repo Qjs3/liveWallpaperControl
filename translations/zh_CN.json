@@ -1,0 +1,68 @@
+{
+  "%1 of %2": {
+    "%1 of %2": "第 %1 / %2 张"
+  },
+  "Applies the selected wallpaper to every connected screen": {
+    "Applies the selected wallpaper to every connected screen": "将所选壁纸应用到所有已连接的屏幕"
+  },
+  "Failed to switch wallpaper": {
+    "Failed to switch wallpaper": "切换壁纸失败"
+  },
+  "Failed to refresh wallpapers": {
+    "Failed to refresh wallpapers": "刷新壁纸列表失败"
+  },
+  "Failed to toggle wallpaper": {
+    "Failed to toggle wallpaper": "开关动态壁纸失败"
+  },
+  "GUI not running": {
+    "GUI not running": "GUI 未运行"
+  },
+  "Live wallpaper": {
+    "Live wallpaper": "动态壁纸"
+  },
+  "Live Wallpaper": {
+    "Live Wallpaper": "动态壁纸"
+  },
+  "linux-wallpaperengine-gui did not respond": {
+    "linux-wallpaperengine-gui did not respond": "linux-wallpaperengine-gui 没有响应"
+  },
+  "linux-wallpaperengine-gui is not running": {
+    "linux-wallpaperengine-gui is not running": "linux-wallpaperengine-gui 未运行"
+  },
+  "Next": {
+    "Next": "下一个"
+  },
+  "No connected screens": {
+    "No connected screens": "没有已连接的屏幕"
+  },
+  "No matching wallpapers": {
+    "No matching wallpapers": "没有匹配的壁纸"
+  },
+  "No wallpapers found": {
+    "No wallpapers found": "未找到壁纸"
+  },
+  "Off": {
+    "Off": "已关闭"
+  },
+  "On": {
+    "On": "已开启"
+  },
+  "Previous": {
+    "Previous": "上一个"
+  },
+  "Refresh wallpapers": {
+    "Refresh wallpapers": "刷新壁纸列表"
+  },
+  "Search wallpapers": {
+    "Search wallpapers": "搜索壁纸"
+  },
+  "Start linux-wallpaperengine-gui first": {
+    "Start linux-wallpaperengine-gui first": "请先启动 linux-wallpaperengine-gui"
+  },
+  "Switching...": {
+    "Switching...": "切换中…"
+  },
+  "Wallpaper list refreshed": {
+    "Wallpaper list refreshed": "壁纸列表已刷新"
+  }
+}

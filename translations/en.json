@@ -1,0 +1,68 @@
+{
+  "%1 of %2": {
+    "%1 of %2": "%1 of %2"
+  },
+  "Applies the selected wallpaper to every connected screen": {
+    "Applies the selected wallpaper to every connected screen": "Applies the selected wallpaper to every connected screen"
+  },
+  "Failed to switch wallpaper": {
+    "Failed to switch wallpaper": "Failed to switch wallpaper"
+  },
+  "Failed to refresh wallpapers": {
+    "Failed to refresh wallpapers": "Failed to refresh wallpapers"
+  },
+  "Failed to toggle wallpaper": {
+    "Failed to toggle wallpaper": "Failed to toggle wallpaper"
+  },
+  "GUI not running": {
+    "GUI not running": "GUI not running"
+  },
+  "Live wallpaper": {
+    "Live wallpaper": "Live wallpaper"
+  },
+  "Live Wallpaper": {
+    "Live Wallpaper": "Live Wallpaper"
+  },
+  "linux-wallpaperengine-gui did not respond": {
+    "linux-wallpaperengine-gui did not respond": "linux-wallpaperengine-gui did not respond"
+  },
+  "linux-wallpaperengine-gui is not running": {
+    "linux-wallpaperengine-gui is not running": "linux-wallpaperengine-gui is not running"
+  },
+  "Next": {
+    "Next": "Next"
+  },
+  "No connected screens": {
+    "No connected screens": "No connected screens"
+  },
+  "No matching wallpapers": {
+    "No matching wallpapers": "No matching wallpapers"
+  },
+  "No wallpapers found": {
+    "No wallpapers found": "No wallpapers found"
+  },
+  "Off": {
+    "Off": "Off"
+  },
+  "On": {
+    "On": "On"
+  },
+  "Previous": {
+    "Previous": "Previous"
+  },
+  "Refresh wallpapers": {
+    "Refresh wallpapers": "Refresh wallpapers"
+  },
+  "Search wallpapers": {
+    "Search wallpapers": "Search wallpapers"
+  },
+  "Start linux-wallpaperengine-gui first": {
+    "Start linux-wallpaperengine-gui first": "Start linux-wallpaperengine-gui first"
+  },
+  "Switching...": {
+    "Switching...": "Switching..."
+  },
+  "Wallpaper list refreshed": {
+    "Wallpaper list refreshed": "Wallpaper list refreshed"
+  }
+}
