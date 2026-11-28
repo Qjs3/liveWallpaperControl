@@ -3,7 +3,7 @@
     "id": "liveWallpaperControl",
     "name": "Live Wallpaper Control",
     "description": "Control Center tile for linux-wallpaperengine-gui: toggle, switch and pick live wallpapers",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "author": "qjs3",
     "type": "widget",
     "capabilities": ["control-center", "wallpaper"],

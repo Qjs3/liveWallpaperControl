@@ -63,6 +63,10 @@ It also watches:
 
 Changing the wallpaper in the GUI updates the DMS tile title automatically.
 
+## Relationship to other wallpaper plugins
+
+This plugin is a Control Center frontend for `linux-wallpaperengine-gui`. It does not start the engine, manage playlists, or change per-screen scenes itself; it sends requests to the GUI over its local socket. If the `linuxWallpaperEngine` plugin is enabled, disable it so two managers do not control the same engine.
+
 ## Switching rules
 
 **Previous / Next** does the following:
@@ -85,12 +89,12 @@ The detail page contains the wallpaper list:
 
 ## Cache and refresh
 
-- The first time the plugin opens, it loads the full wallpaper library from the GUI and caches it in DMS plugin settings.
+- The first time the plugin opens, it loads the full wallpaper library from the GUI and caches it in the DMS plugin state file.
 - On the first open after each DMS start, the cache is refreshed silently in the background without blocking the UI.
 - The refresh button in the top-right corner of the detail page re-scans the library. Use it after adding or removing wallpapers in Steam.
 - A successful manual refresh shows a "Wallpaper list refreshed" toast.
 
-Cache key: `liveWallpaperControl.wallpaperCache` in `~/.config/dms/plugin_settings.json`.
+Cache and runtime selection are stored in `~/.local/state/dms/plugins/liveWallpaperControl_state.json` under `wallpaperCache`, `lastId`, and `lastTitle`. The `enabled` preference remains in `~/.config/dms/plugin_settings.json`.
 
 ## Status detection
 

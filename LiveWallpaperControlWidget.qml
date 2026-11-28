@@ -36,6 +36,13 @@ PluginComponent {
     property string searchText: ""
 
     readonly property bool isEnabled: sharedEnabled.value === true
+    readonly property real detailPageHeight: Theme.spacingM * 2
+        + Theme.iconSize * 2
+        + Theme.spacingS * 4
+        + (Theme.iconSize * 2 + Theme.spacingXL)
+        + Theme.iconSize * 2
+        + Theme.fieldHeight
+        + Theme.listItemHeight * 4
 
     property bool _destroyed: false
     property var _alive: ({ value: true })
@@ -105,7 +112,7 @@ PluginComponent {
     }
     ccWidgetIsActive: isEnabled
     ccWidgetIsToggle: true
-    ccDetailHeight: 520
+    ccDetailHeight: detailPageHeight
 
     onCcWidgetToggled: toggle()
     onCcWidgetExpanded: refresh()
@@ -409,9 +416,9 @@ PluginComponent {
     }
 
     function _loadCache() {
-        if (items.length > 0)
+        if (items.length > 0 || !pluginService || !pluginId)
             return;
-        const cached = pluginData.wallpaperCache;
+        const cached = pluginService.loadPluginState(pluginId, "wallpaperCache", null);
         if (!Array.isArray(cached) || cached.length === 0)
             return;
         const clean = cached.filter(function (entry) {
@@ -421,8 +428,8 @@ PluginComponent {
             return;
 
         items = clean;
-        const lastId = pluginData.lastId || "";
-        const lastTitle = pluginData.lastTitle || "";
+        const lastId = pluginService.loadPluginState(pluginId, "lastId", "");
+        const lastTitle = pluginService.loadPluginState(pluginId, "lastTitle", "");
         if (lastId) {
             currentId = lastId;
             currentIndex = -1;
@@ -441,16 +448,16 @@ PluginComponent {
     function _saveLibraryCache() {
         if (!pluginService || !pluginId || items.length === 0)
             return;
-        pluginService.savePluginData(pluginId, "wallpaperCache", items);
+        pluginService.savePluginState(pluginId, "wallpaperCache", items);
     }
 
     function _rememberSelection() {
         if (!pluginService || !pluginId)
             return;
-        if (pluginData.lastId !== currentId)
-            pluginService.savePluginData(pluginId, "lastId", currentId);
-        if (pluginData.lastTitle !== currentTitle)
-            pluginService.savePluginData(pluginId, "lastTitle", currentTitle);
+        if (pluginService.loadPluginState(pluginId, "lastId", "") !== currentId)
+            pluginService.savePluginState(pluginId, "lastId", currentId);
+        if (pluginService.loadPluginState(pluginId, "lastTitle", "") !== currentTitle)
+            pluginService.savePluginState(pluginId, "lastTitle", currentTitle);
     }
 
     function refreshLibrary(silent) {
@@ -563,7 +570,7 @@ PluginComponent {
         return "file://" + path;
     }
 
-    readonly property string engineCountScript: 'n=0; for p in /proc/[0-9]*; do c=$(cat "$p/comm" 2>/dev/null) || continue; [ "$c" = "linux-wallpaper" ] || continue; e=$(readlink "$p/exe" 2>/dev/null) || continue; case "$e" in */linux-wallpaperengine) n=$((n+1));; esac; done; printf "%s" "$n"'
+    readonly property string engineCountScript: 'n=0; for p in /proc/[0-9]*; do read -r c < "$p/comm" 2>/dev/null || continue; [ "$c" = "linux-wallpaper" ] || continue; e=$(readlink "$p/exe" 2>/dev/null) || continue; case "$e" in */linux-wallpaperengine) n=$((n+1));; esac; done; printf "%s" "$n"'
 
     function countEngines(callback) {
         const guard = _alive;
@@ -780,7 +787,7 @@ PluginComponent {
         Rectangle {
             id: detail
 
-            implicitHeight: 520
+            implicitHeight: root.detailPageHeight
             radius: Theme.cornerRadius
             color: Theme.cardSurface
             border.width: 0
@@ -836,7 +843,7 @@ PluginComponent {
 
                 Rectangle {
                     Layout.fillWidth: true
-                    Layout.preferredHeight: 68
+                    Layout.preferredHeight: Theme.iconSize * 2 + Theme.spacingXL
                     radius: Theme.cornerRadius
                     color: Theme.withAlpha(Theme.surfaceContainerHigh, Theme.popupTransparency)
 
@@ -855,7 +862,7 @@ PluginComponent {
 
                         ColumnLayout {
                             Layout.fillWidth: true
-                            spacing: 1
+                            spacing: Theme.spacingXXS
 
                             StyledText {
                                 Layout.fillWidth: true
@@ -959,7 +966,7 @@ PluginComponent {
                     Layout.fillHeight: true
                     model: root.filteredItems
                     clip: true
-                    spacing: 2
+                    spacing: Theme.spacingXXS
                     visible: root.filteredItems.length > 0
 
                     delegate: Rectangle {
@@ -968,12 +975,12 @@ PluginComponent {
                         required property var modelData
 
                         width: pickerList.width
-                        height: 58
+                        height: Theme.listItemHeight
                         radius: Theme.cornerRadius
                         color: root.currentId === row.modelData.id
                             ? Theme.withAlpha(Theme.primary, 0.16)
                             : (rowMouse.containsMouse ? Theme.withAlpha(Theme.primary, 0.08) : "transparent")
-                        border.width: root.currentId === row.modelData.id ? 1 : 0
+                        border.width: root.currentId === row.modelData.id ? Theme.outlineWidth : 0
                         border.color: Theme.withAlpha(Theme.primary, 0.5)
 
                         RowLayout {
@@ -982,7 +989,7 @@ PluginComponent {
                             spacing: Theme.spacingS
 
                             Rectangle {
-                                Layout.preferredWidth: 88
+                                Layout.preferredWidth: Theme.iconSize * 3 + Theme.spacingL
                                 Layout.fillHeight: true
                                 radius: Theme.cornerRadius
                                 color: Theme.surfaceContainerHighest
@@ -995,8 +1002,8 @@ PluginComponent {
                                     fillMode: Image.PreserveAspectCrop
                                     asynchronous: true
                                     cache: true
-                                    sourceSize.width: 176
-                                    sourceSize.height: 100
+                                    sourceSize.width: Theme.iconSize * 8
+                                    sourceSize.height: Theme.iconSize * 4
                                     visible: source !== "" && status === Image.Ready
                                 }
 
@@ -1011,7 +1018,7 @@ PluginComponent {
 
                             ColumnLayout {
                                 Layout.fillWidth: true
-                                spacing: 1
+                                spacing: Theme.spacingXXS
 
                                 StyledText {
                                     Layout.fillWidth: true
