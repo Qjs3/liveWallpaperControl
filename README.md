@@ -86,7 +86,6 @@ The detail page contains the wallpaper list:
 ## Cache and refresh
 
 - The first time the plugin opens, it loads the full wallpaper library from the GUI and caches it in DMS plugin settings.
-- Later opens read the cache and show the list immediately, without waiting for the `load-wallpapers` scan.
 - On the first open after each DMS start, the cache is refreshed silently in the background without blocking the UI.
 - The refresh button in the top-right corner of the detail page re-scans the library. Use it after adding or removing wallpapers in Steam.
 - A successful manual refresh shows a "Wallpaper list refreshed" toast.
